@@ -107,14 +107,14 @@
       if (gap < bestGap) { bestGap = gap; target = o; }
     }
     const perfect = unit * 0.018, good = unit * 0.05;
-    if (target && bestGap <= perfect) return hit(target, 'perfect', px, py);
-    if (target && bestGap <= good) return hit(target, 'good', px, py);
+    if (target && bestGap <= perfect) return hit(target, 'perfect');
+    if (target && bestGap <= good) return hit(target, 'good');
     // nothing in the window: a whiff costs the combo, not a life
     combo = 1; hud(); toast('early', 'warm');
     tone(140, 0.08, 'square', 0.03);
   }
 
-  function hit(o, grade, px, py) {
+  function hit(o, grade) {
     o.dead = true;
     const x = cx + Math.cos(o.a) * o.r, y = cy + Math.sin(o.a) * o.r;
     if (grade === 'perfect') {
@@ -163,7 +163,6 @@
     spawnTimer -= dt;
     if (spawnTimer <= 0) { spawn(); spawnTimer = spawnEvery * (0.85 + Math.random() * 0.4); }
 
-    const sweet = coreR + unit * 0.055;
     for (const o of orbs) {
       if (o.dead) continue;
       o.r -= o.v * dt;
