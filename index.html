@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>CLUTCH - booth challenge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="stage"></canvas>
+
+  <header class="hud">
+    <div class="hud-left">
+      <div class="brand">CLUTCH</div>
+      <div class="tag">hold the core for sixty seconds</div>
+    </div>
+    <div class="hud-right">
+      <div class="stat"><span id="score">0</span><label>score</label></div>
+      <div class="stat"><span id="combo">x1</span><label>combo</label></div>
+      <div class="stat"><span id="time">60</span><label>seconds</label></div>
+    </div>
+  </header>
+
+  <div class="start" id="start">
+    <h1>CLUTCH</h1>
+    <p>Orbs fly at the core. Tap or click when the ring closes on the sweet spot.<br>
+       Perfect timing builds the combo. Miss three and the run ends.</p>
+    <button id="play">Play</button>
+    <p class="fine">60 seconds. One thumb. Beat the booth record.</p>
+  </div>
+
+  <div class="over" id="over" hidden>
+    <h2 id="verdict">Run over</h2>
+    <div class="final"><span id="finalScore">0</span><label>points</label></div>
+    <div class="final small"><span id="best">0</span><label>best today</label></div>
+    <button id="again">Again</button>
+    <p class="fine" id="share"></p>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
