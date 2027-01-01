@@ -300,6 +300,9 @@
     return { x: ev.clientX - r.left, y: ev.clientY - r.top };
   }
 
+  // read-only state hook, used by the demo recorder and the booth display
+  window.__clutch = () => ({ orbs: orbs.map((o) => ({ r: o.r, a: o.a })), sweet: coreR + unit * 0.055, running, score, combo, lives, timeLeft });
+
   cv.addEventListener('pointerdown', (ev) => { ev.preventDefault(); const q = pos(ev); tap(q.x, q.y); }, { passive: false });
   window.addEventListener('keydown', (ev) => { if (ev.code === 'Space' || ev.code === 'Enter') { ev.preventDefault(); if (running) tap(cx, cy); } });
   el.play.addEventListener('click', start);
