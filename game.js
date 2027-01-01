@@ -260,11 +260,11 @@
       ctx.fillStyle = `hsla(${q.hue},95%,70%,${a})`; ctx.fill();
     }
 
-    // progress arc around the edge
+    // time draining, drawn tight around the action so the eye never leaves the core
     const frac = Math.max(0, timeLeft) / RUN_SECONDS;
     ctx.beginPath();
-    ctx.arc(cx, cy, Math.min(W, H) * 0.46, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
-    ctx.strokeStyle = 'rgba(111,139,255,.35)'; ctx.lineWidth = unit * 0.008; ctx.stroke();
+    ctx.arc(cx, cy, sweet + unit * 0.055, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac);
+    ctx.strokeStyle = 'rgba(111,139,255,.45)'; ctx.lineWidth = Math.max(2, unit * 0.005); ctx.stroke();
 
     ctx.restore();
   }
