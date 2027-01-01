@@ -24,6 +24,10 @@ Open `index.html`, or the live build: https://engpotter1.github.io/clutch/
 - **No assets, no network.** Every visual is drawn on a canvas, every sound is synthesised with WebAudio. It loads instantly on booth hardware and works offline.
 - **Touch first.** Pointer events, `touch-action: manipulation`, no scroll, no zoom, no double-tap zoom.
 
+## Static analysis
+
+JetBrains Qodana (`qodana-js`) ran over this repository: three findings on the first run, fixed, clean on the second. The before and after reports, and the exact fix, are in `TOOLING.md`.
+
 ## Files
 
 - `index.html` - the whole surface: HUD, title card, result card
